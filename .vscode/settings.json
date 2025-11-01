@@ -1,1 +1,5 @@
-{}
+{
+    "terminal.integrated.allowChords": false,
+    "terminal.integrated.defaultProfile.osx": "zsh",
+    "java.configuration.updateBuildConfiguration": "interactive"
+}

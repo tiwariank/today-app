@@ -18,4 +18,27 @@ buildscript {
     }
 }
 
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url "$rootDir/../node_modules/react-native/android" }
+        maven { url "$rootDir/../node_modules/jcenter" }
+        maven { url "https://www.jitpack.io" }
+    }
+}
+
+subprojects {
+    afterEvaluate {
+        android {
+            compileSdkVersion rootProject.ext.compileSdkVersion
+            buildToolsVersion rootProject.ext.buildToolsVersion
+        }
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.incremental = true
+}
+
 apply plugin: "com.facebook.react.rootproject"
